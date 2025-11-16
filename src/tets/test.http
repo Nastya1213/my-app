@@ -1,0 +1,28 @@
+### Создать минимальный товар
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "name": "Букет ромашек",
+  "price": 2500,
+  "remains": 15,
+  "is_available": true,
+  "image_url": "https://example.com/daisies.jpg"
+}
+
+### Создать премиум товар
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "category_id": 2,
+  "name": "101 роза",
+  "description": "Люкс",
+  "price": 45000,
+  "remains": 3,
+  "is_available": true,
+  "image_url": "https://example.com/101roses.jpg",
+  "additional_images": ["side1.jpg", "side2.jpg"],
+  "popularity_score": 4.9
+}
