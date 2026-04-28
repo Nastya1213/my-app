@@ -1,3 +1,4 @@
+
 export default interface ProductInterface {
   id: number;
   category_id: number;

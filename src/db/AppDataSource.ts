@@ -1,7 +1,9 @@
+// src/db/AppDataSource.ts
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
-import { Product } from './entity/Product.entity';
-import { Category } from './entity/Category.entity';
+import { User } from './entity/User.entity';
+import { Role } from './entity/Role.entity';
+import { EmailVerificationToken } from './entity/EmailVerificationToken.entity';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -9,10 +11,14 @@ export const AppDataSource = new DataSource({
   port: Number(process.env.DB_PORT ?? 5432),
   username: process.env.DB_USER ?? 'anastasiaponomareva',
   password: process.env.DB_PASSWORD ?? '',
-  database: process.env.DB_NAME ?? 'bulvar', 
-  synchronize: false, // Важно! У тебя уже есть таблицы, пусть не трогает их
+  database: process.env.DB_NAME ?? 'bulvar',
+  synchronize: false,
   logging: false,
-  entities: [Product, Category],
+  entities: [
+    User,
+    Role,
+    EmailVerificationToken
+  ],
 });
 
 export const initDataSource = async () => {
