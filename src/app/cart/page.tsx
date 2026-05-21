@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import Header from "@/components/Header/Header";
 import { useCartStore } from '@/store/cartStore';
 
@@ -86,11 +87,12 @@ export default function CartPage() {
               <span>{totalPrice()} ₽</span>
             </div>
 
-            <button
-              className="w-full py-3 rounded-xl bg-[#01A9B4] text-white text-lg hover:opacity-90"
+            <Link
+              href="/checkout"
+              className="block w-full rounded-xl bg-[#01A9B4] py-3 text-center text-lg text-white hover:opacity-90"
             >
               Оформить заказ
-            </button>
+            </Link>
           </div>
         </div>
       )}

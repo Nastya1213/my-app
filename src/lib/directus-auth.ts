@@ -167,8 +167,11 @@ export async function registerDirectusUser(params: {
 }
 
 export async function verifyDirectusUserEmail(token: string) {
+  const verifyUrl = new URL("/users/register/verify-email", getDirectusUrl());
+  verifyUrl.searchParams.set("token", token);
+
   const response = await fetch(
-    `${getDirectusUrl()}/users/register/verify-email/${encodeURIComponent(token)}`,
+    verifyUrl.toString(),
     {
       method: "GET",
       headers: {
