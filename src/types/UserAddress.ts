@@ -1,6 +1,6 @@
 export interface UserAddress {
   id: number;
-  user: number;
+  user: string;
   address: string;
   entrance?: string | null;
   floor?: string | null;

@@ -6,13 +6,13 @@ import AddressesClient from './AddressesClient';
 import Header from '@/components/Header/Header';
 
 export default async function AddressesPage() {
-const session = await auth();
+  const session = await auth();
 
   if (!session?.user?.id) {
     redirect('/login');
   }
 
-  const user = await getUserById(Number(session.user.id));
+  const user = await getUserById(session.user.id);
   if (!user) return null;
 
   const addresses = await getUserAddresses(user.id);

@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { getProducts, getCategories, type ProductsFilter } from '@/lib/directus';
 import Header from '@/components/Header/Header';
 import CatalogClient from './CatalogClient';
+import Footer from '@/components/Footer';
 
 interface SearchParams {
   category?: string;
@@ -42,6 +43,7 @@ export default async function CatalogPage({
           currentSearch={search}
         />
       </Suspense>
+      <Footer />
     </div>
   );
 }

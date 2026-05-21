@@ -23,7 +23,7 @@ interface Product {
 // Тип для заказа
 export interface Order {
   id: number;
-  user: number;
+  user: string;
   status: string;
   delivery_type: string;
   delivery_address?: string | null;
@@ -211,7 +211,7 @@ export function getImageUrl(fileId: string | null | undefined) {
 
 
 // Получение заказов пользователя с товарами и картинками
-export async function getOrdersByUser(userId: number): Promise<Order[]> {
+export async function getOrdersByUser(userId: string): Promise<Order[]> {
   // 1️⃣ Получаем заказы пользователя
   const resOrders = await fetch(
     `${DIRECTUS_URL}/items/Orders?filter=${encodeURIComponent(

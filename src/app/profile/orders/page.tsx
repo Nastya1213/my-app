@@ -10,7 +10,7 @@ export default async function OrdersPage() {
 
   if (!session?.user?.id) redirect('/login');
 
-  const orders = await getOrdersByUser(Number(session.user.id));
+  const orders = await getOrdersByUser(session.user.id);
 
   return (
     <div className="min-h-screen bg-white">

@@ -7,7 +7,7 @@ const headers = {
   Authorization: `Token ${DIRECTUS_TOKEN}`,
 };
 
-export async function getUserAddresses(userId: number) {
+export async function getUserAddresses(userId: string) {
   const res = await fetch(
     `${DIRECTUS_URL}/items/User_Addresses?filter=${encodeURIComponent(
       JSON.stringify({ user: { _eq: userId } })
@@ -21,7 +21,7 @@ export async function getUserAddresses(userId: number) {
   return json.data;
 }
 
-export async function createUserAddress(userId: number, data: any) {
+export async function createUserAddress(userId: string, data: any) {
   const res = await fetch(`${DIRECTUS_URL}/items/User_Addresses`, {
     method: 'POST',
     headers,

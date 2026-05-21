@@ -96,7 +96,8 @@ export async function getCategories() {
   return json.data;
 }
 
-export function getImageUrl(fileId: string) {
+export function getImageUrl(fileId: string | null | undefined) {
+  if (!fileId) return null;
   return `${DIRECTUS_URL}/assets/${fileId}`;
 }
 

@@ -7,7 +7,7 @@ import {
   deleteUserAddress,
 } from '@/lib/directus-address';
 
-export async function addUserAddressAction(userId: number, data: any) {
+export async function addUserAddressAction(userId: string, data: any) {
   return createUserAddress(userId, {
     address: data.address,
     entrance: data.entrance || null,

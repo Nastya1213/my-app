@@ -24,33 +24,47 @@ export default function SearchBar() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Поиск"
-        className="text-white hover:text-[#01A9B4] transition"
+        className="group flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-white transition hover:border-[#8cd6dc] hover:bg-white/15"
       >
-        <Search className="w-5 h-5" />
+        <Search className="h-4 w-4 transition group-hover:text-[#d8f5f7]" />
+        <span className="font-federo text-sm uppercase tracking-[0.14em] text-white/85 transition group-hover:text-white">
+          Поиск
+        </span>
       </button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-center gap-2">
+    <form
+      onSubmit={handleSubmit}
+      className="flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-2 pl-4 text-white backdrop-blur-sm"
+    >
+      <Search className="h-4 w-4 text-white/65" />
       <input
         autoFocus
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Найти букет..."
-        className="w-40 lg:w-56 px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white text-sm placeholder:text-white/50 focus:outline-none focus:border-[#01A9B4]"
+        className="w-36 bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none lg:w-52"
       />
-      <button type="submit" aria-label="Найти" className="text-white hover:text-[#01A9B4] transition">
-        <Search className="w-5 h-5" />
+      <button
+        type="submit"
+        aria-label="Найти"
+        className="flex h-8 min-w-8 items-center justify-center rounded-full bg-[#51A8B1] px-3 text-white transition hover:opacity-90"
+      >
+        <Search className="h-4 w-4" />
       </button>
       <button
         type="button"
-        onClick={() => { setOpen(false); setQuery(''); }}
+        onClick={() => {
+          setOpen(false);
+          setQuery('');
+        }}
         aria-label="Закрыть поиск"
-        className="text-white/60 hover:text-white transition"
+        className="flex h-8 w-8 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white"
       >
-        <X className="w-4 h-4" />
+        <X className="h-4 w-4" />
       </button>
     </form>
   );

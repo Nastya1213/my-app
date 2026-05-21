@@ -14,7 +14,7 @@ import { ArrowLeft } from 'lucide-react';
 
 interface AddressesClientProps {
   initialAddresses: UserAddress[];
-  userId: number;
+  userId: string;
 }
 
 export default function AddressesClient({

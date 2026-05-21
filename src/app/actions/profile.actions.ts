@@ -1,9 +1,8 @@
 'use server';
 
 import { auth } from '@/lib/auth';
-import { AppDataSource, initDataSource } from '@/db/AppDataSource';
-import { User } from '@/db/entity/User.entity';
 import { UpdateProfileSchema } from '@/lib/validation';
+import { updateUserById } from '@/lib/users';
 
 export async function updateProfileAction(formData: FormData) {
   const session = await auth();
@@ -24,24 +23,15 @@ export async function updateProfileAction(formData: FormData) {
     return { error: firstError };
   }
 
-  await initDataSource();
-  const repo = AppDataSource.getRepository(User);
-  const user = await repo.findOneBy({ id: Number(session.user.id) });
-
-  if (!user) {
-    return { error: 'Пользователь не найден' };
+  try {
+    await updateUserById(session.user.id, parsed.data);
+    return { success: true };
+  } catch (error) {
+    return {
+      error:
+        error instanceof Error
+          ? error.message
+          : 'Не удалось обновить профиль',
+    };
   }
-
-  const data = parsed.data;
-
-  if (data.first_name !== undefined) user.first_name = data.first_name;
-  if (data.last_name !== undefined) user.last_name = data.last_name;
-  if (data.phone !== undefined) user.phone = data.phone;
-  if (data.birth_date !== undefined) user.birth_date = data.birth_date;
-
-  user.name = `${user.first_name} ${user.last_name}`.trim();
-
-  await repo.save(user);
-
-  return { success: true };
 }

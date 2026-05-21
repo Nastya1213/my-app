@@ -1,7 +1,6 @@
 // src/app/verify-email/page.tsx
-import { AppDataSource, initDataSource } from "@/db/AppDataSource";
-import { EmailVerificationToken } from "@/db/entity/EmailVerificationToken.entity";
-import { User } from "@/db/entity/User.entity";
+import Link from "next/link";
+import { verifyDirectusUserEmail } from "@/lib/directus-auth";
 
 type Props = {
   searchParams: Promise<{ token?: string }>;
@@ -14,28 +13,36 @@ export default async function VerifyEmailPage({ searchParams }: Props) {
     return <h2>Некорректная ссылка подтверждения</h2>;
   }
 
-  await initDataSource();
+  let isSuccess = false;
+  let message = "Токен недействителен или уже использован.";
 
-  const tokenRepo = AppDataSource.getRepository(EmailVerificationToken);
-  const userRepo = AppDataSource.getRepository(User);
-
-  const tokenEntity = await tokenRepo.findOne({ where: { token } });
-
-  if (!tokenEntity) {
-    return <h2>Токен недействителен или уже использован</h2>;
+  try {
+    await verifyDirectusUserEmail(token);
+    isSuccess = true;
+    message = "Аккаунт в Directus активирован. Теперь можно войти в систему.";
+  } catch (error) {
+    message =
+      error instanceof Error
+        ? error.message
+        : "Токен недействителен или уже использован.";
   }
 
-  const user = await userRepo.findOne({ where: { email: tokenEntity.email } });
-  if (!user) {
-    return <h2>Пользователь не найден</h2>;
-  }
-
-  // ✅ Обновляем поле emailVerified вместо is_active
-  user.emailVerified = new Date();
-  await userRepo.save(user);
-
-  // Удаляем токен
-  await tokenRepo.delete({ token });
-
-  return <h2>Email успешно подтверждён</h2>;
+  return (
+    <div className="max-w-md mx-auto mt-16 p-6 rounded-lg shadow bg-white text-center space-y-4">
+      <h2
+        className={`text-2xl font-semibold ${
+          isSuccess ? "text-green-600" : "text-red-600"
+        }`}
+      >
+        {isSuccess ? "Email успешно подтверждён" : "Не удалось подтвердить email"}
+      </h2>
+      <p className="text-gray-700">{message}</p>
+      <Link
+        href={isSuccess ? "/login" : "/register"}
+        className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+      >
+        {isSuccess ? "Перейти ко входу" : "Вернуться к регистрации"}
+      </Link>
+    </div>
+  );
 }

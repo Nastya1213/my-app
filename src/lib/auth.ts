@@ -2,11 +2,11 @@
 import NextAuth from "next-auth";
 import type { NextAuthConfig } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import EmailProvider from "next-auth/providers/email";
-import bcrypt from "bcryptjs";
-
-import { AppDataSource, initDataSource } from "@/db/AppDataSource";
-import { User } from "@/db/entity/User.entity";
+import {
+  getCurrentDirectusUser,
+  getDirectusRoleName,
+  loginWithDirectus,
+} from "@/lib/directus-auth";
 
 export const authConfig: NextAuthConfig = {
   providers: [
@@ -19,48 +19,25 @@ export const authConfig: NextAuthConfig = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        await initDataSource();
-        const userRepo = AppDataSource.getRepository(User);
+        try {
+          const email = String(credentials.email).trim().toLowerCase();
+          const password = String(credentials.password);
+          const accessToken = await loginWithDirectus(email, password);
+          const user = await getCurrentDirectusUser(accessToken, email);
 
-        const user = await userRepo.findOne({
-          where: { email: credentials.email as string },
-          relations: ["role"],
-        });
-
-        if (!user) return null;
-
-        if (!user.emailVerified) {
+          return {
+            id: user.id,
+            email: user.email ?? null,
+            name: `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim() || null,
+            role: getDirectusRoleName(user.role),
+            emailVerified: user.status === "active" ? new Date() : null,
+          };
+        } catch (error) {
+          console.error("Directus authorize failed", error);
           return null;
         }
-
-        const isValid = await bcrypt.compare(
-          credentials.password as string,
-          user.password_hash
-        );
-
-        if (!isValid) return null;
-
-        return {
-          id: user.id.toString(),
-          email: user.email ?? null,
-          name: `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim() || null,
-          role: user.role?.name || "customer",
-          emailVerified: user.emailVerified,
-        };
       },
     }),
-
-    // EmailProvider({
-    //   server: {
-    //     host: process.env.EMAIL_SERVER_HOST,
-    //     port: Number(process.env.EMAIL_SERVER_PORT || 587),
-    //     auth: {
-    //       user: process.env.EMAIL_SERVER_USER,
-    //       pass: process.env.EMAIL_SERVER_PASSWORD,
-    //     },
-    //   },
-    //   from: process.env.EMAIL_FROM || "Цветочный магазин <no-reply@bulvar.ru>",
-    // }),
   ],
 
   pages: {

@@ -17,9 +17,7 @@ export default async function ProductPage({
     ? await getRelatedProducts(product.category_id, Number(id))
     : [];
 
-  const imageSrc = product.image
-    ? getImageUrl(product.image)
-    : '/fallback-bouquet.png';
+  const imageSrc = getImageUrl(product.image) ?? '/fallback-bouquet.png';
 
   return (
     <div className="min-h-screen bg-white">
