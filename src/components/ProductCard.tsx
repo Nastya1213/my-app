@@ -16,9 +16,16 @@ interface Product {
   image?: {
     id: string;
   } | null;
+  variant?: 'grid' | 'carousel';
 }
 
-export default function ProductCard({ id, name, price, image }: Product) {
+export default function ProductCard({
+  id,
+  name,
+  price,
+  image,
+  variant = 'grid',
+}: Product) {
   const [isFavorite, setIsFavorite] = useState(false);
   const { items, addItem, increase } = useCartStore();
 
@@ -44,52 +51,68 @@ export default function ProductCard({ id, name, price, image }: Product) {
     }
   };
 
+  const isCarousel = variant === 'carousel';
+
   return (
-    <Link href={`/product/${id}`} className="block">
-      <div className="group relative w-full max-w-sm bg-white cursor-pointer">
-        {/* Избранное */}
+    <Link href={`/product/${id}`} className="block h-full">
+      <div
+        className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-[28px] border border-[#dbe4e6] bg-white shadow-[0_18px_50px_rgba(48,51,55,0.08)] transition hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(1,169,180,0.14)] ${
+          isCarousel ? 'h-[430px] sm:h-[460px]' : 'h-full'
+        }`}
+      >
         <button
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
             setIsFavorite(!isFavorite);
           }}
-          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/70"
+          className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/85 text-[#667178] shadow-sm backdrop-blur-sm transition hover:text-red-500"
+          aria-label="Добавить в избранное"
         >
           <Heart
-            className={`w-6 h-6 ${
+            className={`h-5 w-5 ${
               isFavorite
                 ? 'fill-red-500 text-red-500'
-                : 'text-gray-500'
+                : 'text-current'
             }`}
           />
         </button>
 
-        {/* Картинка */}
-        <div className="aspect-[2/3] relative bg-gray-200 rounded-2xl overflow-hidden">
+        <div
+          className={`relative overflow-hidden bg-[#f4f8f8] ${
+            isCarousel ? 'h-[300px] sm:h-[328px]' : 'aspect-[4/5]'
+          }`}
+        >
           <Image
             src={imgSrc}
             alt={name}
             fill
             unoptimized
-            className="object-cover group-hover:scale-105 transition-transform"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
+          <div className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 font-federo text-sm text-[#303337] shadow-sm backdrop-blur-sm">
+            {price} ₽
+          </div>
         </div>
 
-        {/* Контент */}
-        <div className="p-4">
-          <h3 className="font-medium text-lg truncate">{name}</h3>
-          <p className="text-lg">{price} ₽</p>
+        <div className="flex flex-1 flex-col justify-between p-5 pr-20">
+          <p className="font-federo text-xs uppercase tracking-[0.18em] text-[#01A9B4]">
+            Букет
+          </p>
+          <h3 className="mt-2 line-clamp-2 font-federo text-xl leading-tight text-[#303337]">
+            {name}
+          </h3>
         </div>
 
-        {/* Корзина */}
         <button
           onClick={handleAddToCart}
-          className="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-[#01A9B4] text-white flex items-center justify-center shadow-md transition hover:scale-105"
+          className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#51A8B1] text-white shadow-[0_14px_34px_rgba(1,169,180,0.24)] transition hover:scale-105"
+          aria-label="Добавить в корзину"
         >
-          <ShoppingCart className="w-10 h-10" />
+          <ShoppingCart className="h-6 w-6" />
           {quantity > 0 && (
-            <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-[#01A9B4] text-sm font-semibold flex items-center justify-center">
+            <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm font-semibold text-[#01A9B4]">
               {quantity}
             </span>
           )}
