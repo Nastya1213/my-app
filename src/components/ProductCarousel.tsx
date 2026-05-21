@@ -26,20 +26,20 @@ export default function ProductCarousel({ children }: ProductCarouselProps) {
   }, [emblaApi]);
 
   return (
-    <div className="embla relative">
+    <div className="embla relative overflow-hidden">
       <div
-        className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-10 bg-gradient-to-r from-white via-white/80 to-transparent"
+        className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-10 "
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-10 bg-gradient-to-l from-white via-white/80 to-transparent"
+        className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-10 "
         aria-hidden="true"
       />
 
-      <div className="embla__viewport px-2 py-3 sm:px-3" ref={emblaRef}>
-        <div className="embla__container flex">
+      <div className="embla__viewport overflow-hidden px-2 py-5 sm:px-3" ref={emblaRef}>
+        <div className="embla__container -ml-4 flex">
           {React.Children.map(children, (child) => (
-            <div className="embla__slide flex-[0_0_auto] w-[260px] px-2 sm:w-[300px] md:w-[320px] lg:w-[340px]">
+            <div className="embla__slide min-w-0 flex-[0_0_260px] pl-4 sm:flex-[0_0_300px] md:flex-[0_0_320px] lg:flex-[0_0_340px]">
               {child}
             </div>
           ))}

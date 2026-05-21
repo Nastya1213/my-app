@@ -56,7 +56,7 @@ export default function ProductCard({
   return (
     <Link href={`/product/${id}`} className="block h-full">
       <div
-        className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-[28px] border border-[#dbe4e6] bg-white shadow-[0_18px_50px_rgba(48,51,55,0.08)] transition hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(1,169,180,0.14)] ${
+        className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-[28px] border shadow-md border-[#dbe4e6] bg-white  transition hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(1,169,180,0.14)] ${
           isCarousel ? 'h-[430px] sm:h-[460px]' : 'h-full'
         }`}
       >
@@ -91,23 +91,21 @@ export default function ProductCard({
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" />
-          <div className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 font-federo text-sm text-[#303337] shadow-sm backdrop-blur-sm">
-            {price} ₽
-          </div>
+          
         </div>
 
         <div className="flex flex-1 flex-col justify-between p-5 pr-20">
-          <p className="font-federo text-xs uppercase tracking-[0.18em] text-[#01A9B4]">
-            Букет
+          <p className="font-federo text-md uppercase tracking-[0.18em] text-[#01A9B4]">
+            {name}
           </p>
           <h3 className="mt-2 line-clamp-2 font-federo text-xl leading-tight text-[#303337]">
-            {name}
+            {price} ₽
           </h3>
         </div>
 
         <button
           onClick={handleAddToCart}
-          className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#51A8B1] text-white shadow-[0_14px_34px_rgba(1,169,180,0.24)] transition hover:scale-105"
+          className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#51A8B1] text-white transition hover:scale-105"
           aria-label="Добавить в корзину"
         >
           <ShoppingCart className="h-6 w-6" />
